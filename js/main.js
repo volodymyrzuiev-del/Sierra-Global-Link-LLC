@@ -6,7 +6,8 @@
 
   /* ---------- Intro / page load ---------- */
   const markLoaded = () => document.body.classList.add('is-loaded');
-  if (document.readyState === 'complete') setTimeout(markLoaded, 250);
+  if (!$('.intro')) markLoaded(); // Service pages have no curtain: show content right away.
+  else if (document.readyState === 'complete') setTimeout(markLoaded, 250);
   else window.addEventListener('load', () => setTimeout(markLoaded, 250), { once: true });
   // Safety net: never leave the curtain up.
   setTimeout(markLoaded, 2200);
@@ -39,6 +40,25 @@
   });
   $$('a', links).forEach((a) => a.addEventListener('click', closeMenu));
   window.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu());
+
+  // Services dropdown: hover on desktop, button for keyboard and touch
+  const navItem = $('#navServices');
+  const navToggle = navItem && $('.nav__toggle', navItem);
+  if (navToggle) {
+    const setSub = (open) => {
+      navItem.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Hide service pages' : 'Show service pages');
+    };
+    navToggle.addEventListener('click', () => setSub(!navItem.classList.contains('is-open')));
+    navItem.addEventListener('focusout', (e) => !navItem.contains(e.relatedTarget) && setSub(false));
+    document.addEventListener('click', (e) => !navItem.contains(e.target) && setSub(false));
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !navItem.classList.contains('is-open')) return;
+      setSub(false);
+      navToggle.focus();
+    });
+  }
 
   // Active section highlighting
   const navAnchors = $$('a[data-nav]', links);
@@ -106,7 +126,10 @@
         },
         { threshold: 0.6 }
       );
-      counters.forEach((el) => co.observe(el));
+      counters.forEach((el) => {
+        el.textContent = '0';
+        co.observe(el);
+      });
     }
   }
 
