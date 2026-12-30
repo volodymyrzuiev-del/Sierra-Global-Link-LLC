@@ -1242,3 +1242,30 @@ body.is-loaded .hero__facts[data-hero] { transition-delay: 1.1s; }
 }
 @media (max-width: 800px) { .footer__cols > :last-child { grid-column: 1 / -1; } }
 @media (max-width: 400px) { .form .btn--lg { padding-inline: 1.3rem; font-size: 0.95rem; } }
+
+/* ---------- Legal pages ---------- */
+.hero--legal { min-height: 0; }
+.hero--legal .hero__grid { padding-top: clamp(8rem, 16vh, 11rem); }
+.legal { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.legal__toc { position: sticky; top: 110px; max-height: calc(100vh - 140px); overflow-y: auto; padding: 1.25rem 1.5rem; background: var(--cloud); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.legal__toc summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-weight: 600; color: var(--navy); }
+.legal__toc summary::-webkit-details-marker { display: none; }
+.legal__toc summary .ic { transition: transform 0.3s var(--ease); }
+.legal__toc[open] summary .ic { transform: rotate(180deg); }
+.legal__toc ol { display: grid; gap: 0.15rem; margin-top: 0.75rem; }
+.legal__toc li a { display: block; padding: 0.35rem 0; font-size: 0.875rem; line-height: 1.45; color: var(--slate); }
+.legal__toc li a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.legal__body { max-width: 72ch; overflow-wrap: anywhere; }
+.legal__body > p + p, .legal__body section p + p { margin-top: 1rem; }
+.legal__body section { margin-top: 2.75rem; scroll-margin-top: 110px; }
+.legal__body section section { margin-top: 1.75rem; }
+.legal__body h2 { margin: 0 0 0.9rem; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; color: var(--navy); }
+.legal__body h3 { margin: 0 0 0.5rem; font-size: 1.1rem; line-height: 1.35; font-weight: 600; color: var(--navy); }
+.legal__body p, .legal__body address { color: var(--slate); font-style: normal; }
+.legal__body strong { color: var(--navy); font-weight: 600; }
+.legal__body a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.legal__body .legal__sms { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--hairline); }
+@media (max-width: 900px) {
+  .legal { grid-template-columns: minmax(0, 1fr); }
+  .legal__toc { position: static; max-height: none; }
+}

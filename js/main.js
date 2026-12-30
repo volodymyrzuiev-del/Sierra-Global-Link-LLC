@@ -297,6 +297,10 @@
     modalCaptcha = bindForm(modalForm, () => setTimeout(closeModal, 3200));
   }
 
+  /* ---------- Legal page contents: collapsed on small screens ---------- */
+  const legalToc = $('#legalToc');
+  if (legalToc && window.matchMedia('(max-width: 900px)').matches) legalToc.open = false;
+
   /* ---------- Cookie consent ---------- */
   const cookie = $('#cookie');
   if (cookie) {
