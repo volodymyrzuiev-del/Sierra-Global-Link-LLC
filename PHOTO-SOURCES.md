@@ -1,15 +1,14 @@
 # Photo sources (client preview)
 
-These photos were supplied by the client. Rows marked "watermarked preview"
-still need a licence and a clean file before launch. The other iStock files
-arrived without watermarks on 2026-12-31: keep proof of their licences.
+These photos were supplied by the client. The iStock files arrived without
+watermarks: keep proof of their licences.
 
 The previous version, with free-licence Unsplash photos, is in the
 `backup-unsplash-photos` branch.
 
 | File in `assets/img/` | Source |
 |---|---|
-| international-freight-forwarding-global-routes.jpg | iStock 2301937375, AerialPerspective Works, watermarked preview |
+| international-freight-forwarding-global-routes.jpg | iStock 2301937375, AerialPerspective Works |
 | air-freight-shipping-cargo-aircraft.jpg | iStock 2293476607, Chalabala |
 | ocean-freight-container-ship-fcl-lcl.jpg | iStock 1438915495, SHansche |
 | cross-border-ground-freight-truck-highway.jpg | Supplied by the project owner |
